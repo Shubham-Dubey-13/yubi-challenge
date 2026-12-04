@@ -1,0 +1,284 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "cpu_count": 8,
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "sklearn": "1.6.1",
+    "pandas": "2.2.3",
+    "illiq": "1.0.0"
+  },
+  "setup": {
+    "seed": 0,
+    "n_issuers": 2500,
+    "n_train": 2976,
+    "n_calib": 1124,
+    "n_test": 1378,
+    "split": "issuer-disjoint 55/20/25",
+    "calib_bucket_sizes": [
+      274,
+      291,
+      266,
+      293
+    ],
+    "valuation_date": "2026-06-30",
+    "label": "reference trade spread (bps); latent fair spread used only for diagnostics"
+  },
+  "point_accuracy": {
+    "IlliqPrice (ours)": {
+      "mae_bps_vs_mark": 32.75799622494383,
+      "mae_bps_vs_latent_fair": 20.082891217809127,
+      "mae_price_vs_mark": 1.4714442193231225
+    },
+    "last_trade": {
+      "mae_bps_vs_mark": 37.30173940236768,
+      "mae_bps_vs_latent_fair": 25.994256584723622,
+      "mae_price_vs_mark": 1.654279114604009
+    },
+    "rating_median": {
+      "mae_bps_vs_mark": 42.186444841063235,
+      "mae_bps_vs_latent_fair": 34.28899534075348,
+      "mae_price_vs_mark": 1.8807453428683796
+    },
+    "matrix_pricing": {
+      "mae_bps_vs_mark": 38.56214919138828,
+      "mae_bps_vs_latent_fair": 29.419454094801015,
+      "mae_price_vs_mark": 1.7386181161729282
+    }
+  },
+  "paired_mae_diff_vs_baselines": {
+    "last_trade": {
+      "mean_diff_bps": -4.543743177423841,
+      "ci95": [
+        -6.673997486373392,
+        -2.5338164596430457
+      ]
+    },
+    "rating_median": {
+      "mean_diff_bps": -9.428448616119393,
+      "ci95": [
+        -11.938108288962253,
+        -7.040917553118733
+      ]
+    },
+    "matrix_pricing": {
+      "mean_diff_bps": -5.804152966444439,
+      "ci95": [
+        -7.739000771698932,
+        -3.752042901311256
+      ]
+    }
+  },
+  "coverage_by_level": {
+    "0.5": {
+      "coverage": 0.47387518142235124,
+      "bucket_coverage": [
+        0.468944099378882,
+        0.5134328358208955,
+        0.4470899470899471,
+        0.46938775510204084
+      ],
+      "tolerance_3sigma": 0.041133623787962086
+    },
+    "0.8": {
+      "coverage": 0.7989840348330914,
+      "bucket_coverage": [
+        0.7763975155279503,
+        0.7970149253731343,
+        0.8359788359788359,
+        0.7813411078717201
+      ],
+      "tolerance_3sigma": 0.0330520369113566
+    },
+    "0.9": {
+      "coverage": 0.9042089985486212,
+      "bucket_coverage": [
+        0.8819875776397516,
+        0.8985074626865671,
+        0.9417989417989417,
+        0.8892128279883382
+      ],
+      "tolerance_3sigma": 0.024970450034751127
+    },
+    "0.95": {
+      "coverage": 0.9448476052249637,
+      "bucket_coverage": [
+        0.9285714285714286,
+        0.9343283582089552,
+        0.9735449735449735,
+        0.9387755102040817
+      ],
+      "tolerance_3sigma": 0.018339099654218597
+    }
+  },
+  "coverage_of_latent_fair_90": 0.9891146589259797,
+  "median_relative_width_by_bucket_90": [
+    0.5151589070213564,
+    0.5722442521980657,
+    0.6909706522673846,
+    0.6824627449208907
+  ],
+  "calibration_curve": {
+    "nominal": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "empirical": [
+      0.10449927431059507,
+      0.19448476052249636,
+      0.28156748911465895,
+      0.37082728592162556,
+      0.47387518142235124,
+      0.5899854862119013,
+      0.6952104499274311,
+      0.7989840348330914,
+      0.9042089985486212
+    ],
+    "mean_abs_gap": 0.011530398322851153
+  },
+  "interval_ablation_alpha_0.1": {
+    "ours_normalized_mondrian": {
+      "coverage": 0.9042089985486212,
+      "bucket_coverage": [
+        0.8819875776397516,
+        0.8985074626865671,
+        0.9417989417989417,
+        0.8892128279883382
+      ],
+      "worst_bucket_gap": 0.041798941798941724,
+      "mean_width_price": 6.3104808610674485,
+      "interval_score_price": 7.933437027525611
+    },
+    "global_split_conformal": {
+      "coverage": 0.8911465892597968,
+      "bucket_coverage": [
+        0.922360248447205,
+        0.9014925373134328,
+        0.8915343915343915,
+        0.8513119533527697
+      ],
+      "worst_bucket_gap": 0.048688046647230365,
+      "mean_width_price": 5.8256512966495135,
+      "interval_score_price": 8.087169235217234
+    },
+    "gaussian_global_sigma": {
+      "coverage": 0.8984034833091437,
+      "bucket_coverage": [
+        0.9409937888198758,
+        0.9014925373134328,
+        0.8941798941798942,
+        0.8600583090379009
+      ],
+      "worst_bucket_gap": 0.04099378881987581,
+      "mean_width_price": 5.902489676482922,
+      "interval_score_price": 8.066738589214753
+    }
+  },
+  "stress_regime_shift": {
+    "static_calibration": {
+      "coverage_90": 0.2833158447009444,
+      "bucket_coverage": [
+        0.1570964247020585,
+        0.25949367088607594,
+        0.3510531594784353,
+        0.3591101694915254
+      ]
+    },
+    "adaptive_recalibration": {
+      "coverage_90": 0.912906610703043,
+      "bucket_coverage": [
+        0.9230769230769231,
+        0.8997890295358649,
+        0.9077231695085256,
+        0.9216101694915254
+      ],
+      "mae_bps": 56.52346460775763,
+      "window_bonds": 489
+    },
+    "n_test": 3812
+  },
+  "robustness_grid": [
+    {
+      "noise_scale": 0.5,
+      "seed": 20,
+      "coverage_90": 0.9057750759878419,
+      "worst_bucket_cov": 0.8819444444444444,
+      "n_test": 658
+    },
+    {
+      "noise_scale": 0.5,
+      "seed": 21,
+      "coverage_90": 0.9115323854660348,
+      "worst_bucket_cov": 0.8580246913580247,
+      "n_test": 633
+    },
+    {
+      "noise_scale": 0.5,
+      "seed": 22,
+      "coverage_90": 0.926040061633282,
+      "worst_bucket_cov": 0.9020979020979021,
+      "n_test": 649
+    },
+    {
+      "noise_scale": 1.0,
+      "seed": 20,
+      "coverage_90": 0.9042553191489362,
+      "worst_bucket_cov": 0.8472222222222222,
+      "n_test": 658
+    },
+    {
+      "noise_scale": 1.0,
+      "seed": 21,
+      "coverage_90": 0.9210110584518167,
+      "worst_bucket_cov": 0.9006211180124224,
+      "n_test": 633
+    },
+    {
+      "noise_scale": 1.0,
+      "seed": 22,
+      "coverage_90": 0.9106317411402157,
+      "worst_bucket_cov": 0.8951048951048951,
+      "n_test": 649
+    },
+    {
+      "noise_scale": 2.0,
+      "seed": 20,
+      "coverage_90": 0.9027355623100304,
+      "worst_bucket_cov": 0.8350515463917526,
+      "n_test": 658
+    },
+    {
+      "noise_scale": 2.0,
+      "seed": 21,
+      "coverage_90": 0.9131121642969984,
+      "worst_bucket_cov": 0.8700564971751412,
+      "n_test": 633
+    },
+    {
+      "noise_scale": 2.0,
+      "seed": 22,
+      "coverage_90": 0.8998459167950693,
+      "worst_bucket_cov": 0.8763440860215054,
+      "n_test": 649
+    }
+  ],
+  "performance": {
+    "single_bond_latency_ms": {
+      "p50": 16.652312478981912,
+      "p95": 20.98977885616478,
+      "p99": 27.509855273528903,
+      "n": 300
+    },
+    "batch_kernel_bonds_per_s": 444346.6881643818,
+    "full_pipeline_bonds_per_s": 10744.841874058235
+  },
+  "runtime_s": 72.62945008277893
+}
